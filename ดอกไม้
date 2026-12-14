@@ -1,0 +1,14 @@
+from turtle import*
+speed(10)
+penup()
+goto(0,0)
+pendown()
+fillcolor("pink")
+for i in range(10):
+	begin_fill()
+	for i in range(2):
+		circle(50,90)
+		lt(90)
+	lt(36)
+	end_fill()
+	
