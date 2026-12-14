@@ -1,0 +1,10 @@
+from turtle import*
+speed(100)
+penup()
+goto(0,0)
+pendown()
+for i in range(10):
+	for i in range(10):
+		fd(100)
+		lt(36)
+	lt(36)
