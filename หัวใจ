@@ -1,0 +1,20 @@
+from turtle import*
+
+speed(10)
+
+penup()
+pensize(3)
+goto(0,0)
+pendown()
+fillcolor("red")
+begin_fill()
+lt(140)
+fd(100)
+circle(-50, 200)
+lt(120)
+circle(-50, 200)
+fd(100)
+end_fill()
+
+hideturtle()
+done()
