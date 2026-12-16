@@ -1,7 +1,6 @@
 from turtle import*
-
-speed(10)
-setup(1200,700)
+speed(100)
+setup(1200, 700)
 
 def house(x, y, size, wall1, wall2, roof1, roof2):
 	s = size
@@ -16,7 +15,7 @@ def house(x, y, size, wall1, wall2, roof1, roof2):
 	end_fill()
 	
 	penup()
-	goto(x, y + 100 * s)
+	goto(x, y +100 * s)
 	pendown()
 	fillcolor(roof1)
 	begin_fill()
@@ -38,7 +37,7 @@ def house(x, y, size, wall1, wall2, roof1, roof2):
 	end_fill()
 	
 	penup()
-	goto(x + 100 * s, y)
+	goto(x + 100 * s,y)
 	pendown()
 	fillcolor(wall2)
 	begin_fill()
@@ -48,13 +47,23 @@ def house(x, y, size, wall1, wall2, roof1, roof2):
 		fd(100 * s)
 		lt(90)
 	end_fill()
-
-gap = 50
-ground =  -150
-
-x = -500
-for size in [1.0, 0.6, 0.3]:
-	house(x, ground, size, "green", "red", "blue", "yellow")
-	x = x + 300 * size + gap
 	
+start_x = 500
+gap = 100
+direction = "l"
+ground = -150
+sizes = [1.0, 0.6, 0.3]
+
+x = start_x
+for size in sizes:
+	width = 300 * size
+	if direction == "r":
+		house(x, ground, size, "green", "yellow",  "red", "blue")
+		x = x + width + gap
+	else:
+		x = x - width
+		house(x, ground, size, "green", "yellow",  "red", "blue")
+		x = x - gap
+
 hideturtle()
+done()
